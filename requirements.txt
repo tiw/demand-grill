@@ -1,0 +1,12 @@
+langgraph>=0.2.50,<0.3.0
+langgraph-checkpoint-sqlite>=2.0.0,<3.0.0
+langchain-core>=0.3.0,<0.4.0
+langchain-openai>=0.2.0,<0.3.0
+langchain-anthropic>=0.2.0,<0.3.0
+pydantic>=2.7.0,<3.0.0
+streamlit>=1.36.0,<2.0.0
+jinja2>=3.1.0,<4.0.0
+markdown>=3.5,<4.0
+pyyaml>=6.0,<7.0
+python-dotenv>=1.0.0,<2.0.0
+langsmith>=0.1.100,<0.2.0

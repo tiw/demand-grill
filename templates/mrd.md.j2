@@ -1,0 +1,75 @@
+# 需求文档（MRD 草稿）
+
+> 会话 ID：`{{ state.session_id[:8] }}` · 阶段：**{{ state.stage.value }}** · Schema `{{ state.schema_version }}`
+
+---
+
+## 1. 业务背景
+
+{% if state.background.structured -%}
+{{ state.background.structured }}
+
+{% if state.background.confidence < 0.7 -%}
+> ⚠️ AI 对此条提取的把握度仅 {{ "%.0f"|format(state.background.confidence * 100) }}%，建议人工确认。
+{%- endif %}
+{%- else -%}
+_待确认..._
+{%- endif %}
+
+---
+
+## 2. 业务目标（O）
+
+{% if state.objective.statement -%}
+**{{ state.objective.statement }}**
+
+| 维度 | 内容 |
+| --- | --- |
+| 衡量指标 | {{ state.objective.metric or "_待确认_" }} |
+| 当前基线 | {{ state.objective.baseline or "_待确认_" }} |
+| 目标值 | {{ state.objective.target or "_待确认_" }} |
+| 已通过验证 | {{ "✅" if state.objective.is_validated else "—" }} |
+
+{% if state.objective.confidence < 0.7 -%}
+> ⚠️ AI 对此条提取的把握度仅 {{ "%.0f"|format(state.objective.confidence * 100) }}%，建议人工确认。
+{%- endif %}
+{%- else -%}
+_待确认..._
+{%- endif %}
+
+---
+
+## 3. 关键功能（KA）
+
+{% if state.key_actions -%}
+{% for ka in state.key_actions %}
+### 3.{{ loop.index }} {{ ka.description }}
+
+- **优先级**：{{ ka.priority.value if ka.priority else "_待定_" }}
+- **绑定目标**：{{ ka.linked_objective or "_未绑定 O — 需要补齐_" }}
+{% if ka.open_questions -%}
+- **待澄清**：
+{% for q in ka.open_questions %}  - {{ q }}
+{% endfor %}
+{%- endif %}
+{% endfor %}
+{%- else -%}
+_暂无关键功能..._
+{%- endif %}
+
+---
+
+## 4. 待确认/缺失项
+
+{% if state.missing_fields -%}
+{% for field in state.missing_fields -%}
+- `{{ field }}`
+{% endfor %}
+{%- else -%}
+_无_
+{%- endif %}
+
+---
+
+_本文档由 Demand Grill 基于对话自动生成草稿，最终内容请人工审核。_
+_你在右侧文档上的任何修改都会被记录，用于持续优化 AI（参见 ARCHITECTURE.md §1.1 数据飞轮）。_
